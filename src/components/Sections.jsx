@@ -260,8 +260,11 @@ export function Services() {
         <div
           className="menu"
           onPointerMove={(e) => {
-            const r = ref.current.getBoundingClientRect()
-            x.set(e.clientX - r.left)
+            // Position relative to the .menu box, which is the preview's containing block
+            const r = e.currentTarget.getBoundingClientRect()
+            // Flip to the left of the pointer near the right edge so the photo stays on screen
+            const flip = e.clientX + 300 > window.innerWidth ? 304 : 0
+            x.set(e.clientX - r.left - flip)
             y.set(e.clientY - r.top)
           }}
           onPointerLeave={() => setHover(null)}
