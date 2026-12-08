@@ -504,7 +504,11 @@ address { font-style: normal; font-family: var(--serif); font-size: 24px; line-h
   .team-grid { grid-template-columns: 1fr; }
   .visit-cols { grid-template-columns: 1fr; }
   .hero { padding-bottom: 100px; }
-  .hero-ctas .btn { flex: 1; }
+  .hero-ctas { flex-direction: column; align-items: stretch; }
+  .hero-ctas .magnetic, .hero-ctas .btn { width: 100%; }
+  .about-detail { display: none; }
+  .about-main { width: 100%; }
+  .about-badge { left: auto; right: 6%; top: auto; bottom: -50px; width: 120px; height: 120px; }
   .hero-ratings { gap: 16px 28px; }
   .menu-meta { flex-direction: column; gap: 2px; }
   .modal-panel { padding: 14px; }
