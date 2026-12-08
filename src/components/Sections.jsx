@@ -240,6 +240,32 @@ export function Services() {
   const sy = useSpring(y, { stiffness: 150, damping: 20 })
   const ref = useRef(null)
 
+  // Photo sits just below-right of the pointer, clear of the hovered row.
+  // Near the right edge it flips left; near the bottom it flips above the row.
+  const PREVIEW_W = 220
+  const PREVIEW_H = 275
+  const GAP_X = 18
+  const GAP_Y = 12
+  const EDGE = 16
+  const placePreview = (e) => {
+    const menu = e.currentTarget.getBoundingClientRect()
+    const row = e.target.closest?.('.menu-row')?.getBoundingClientRect()
+    const vw = window.innerWidth
+    const vh = window.innerHeight
+
+    let left = e.clientX + GAP_X
+    if (left + PREVIEW_W > vw - EDGE) left = e.clientX - GAP_X - PREVIEW_W
+
+    const below = row ? row.bottom + GAP_Y : e.clientY + GAP_Y * 2
+    const above = row ? row.top - GAP_Y - PREVIEW_H : e.clientY - GAP_Y * 2 - PREVIEW_H
+    let top = below
+    if (below + PREVIEW_H > vh - EDGE) top = above
+    top = Math.min(Math.max(top, EDGE), vh - EDGE - PREVIEW_H)
+
+    x.set(left - menu.left)
+    y.set(top - menu.top)
+  }
+
   return (
     <section id="services" className="section services" ref={ref}>
       <div className="container">
@@ -260,12 +286,7 @@ export function Services() {
         <div
           className="menu"
           onPointerMove={(e) => {
-            // Position relative to the .menu box, which is the preview's containing block
-            const r = e.currentTarget.getBoundingClientRect()
-            // Flip to the left of the pointer near the right edge so the photo stays on screen
-            const flip = e.clientX + 300 > window.innerWidth ? 304 : 0
-            x.set(e.clientX - r.left - flip)
-            y.set(e.clientY - r.top)
+            placePreview(e)
           }}
           onPointerLeave={() => setHover(null)}
         >
